@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "denflux"
+version = "0.1.0"
+authors = [
+  { name="Mianzhi Wang", email="mianzhi.wang@helsinki.fi" },
+]
+description = "A process-based approach to correct TDP baseline shifts."
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "pandas>=1.3.0",
+    "numpy>=1.20.0",
+    "scikit-learn>=1.0.0",
+    "statsmodels>=0.13.0",
+    "matplotlib>=3.4.0",
+    "seaborn>=0.11.0"
+]
+
+[project.urls]
+"Homepage" = "https://github.com/Mianzhi-Wang/DenFlux"
+"Bug Tracker" = "https://github.com/Mianzhi-Wang/DenFlux/issues"

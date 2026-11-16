@@ -1,0 +1,17 @@
+# Python compilation cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyPI packing up junk files
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Jupyter cache
+.ipynb_checkpoints
+
+# Mac/Windows system junk files
+.DS_Store
+Thumbs.db
