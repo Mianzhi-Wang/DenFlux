@@ -5,7 +5,7 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**DenFlux** is an open-source Python framework designed to dynamically reconstruct the true zero-flow baseline for Granier thermal dissipation probes (TDP). 
+**DenFlux** is an open-source Python framework designed to dynamically reconstruct the zero-flow baseline for Granier thermal dissipation probes (TDP). 
 
 Conventional zero-flow assumption methods often do not account for nocturnal stem rehydration, potentially leading to systematic baseline shifts and the underestimation of sap flux density. By integrating ecophysiological theory with Random Forest (RF) machine learning, DenFlux corrects these shifts to ensure higher accuracy sap flow estimations.
 
@@ -64,7 +64,7 @@ To ensure the physical formulas and machine learning models correctly pair the s
 | **Relative Humidity** | `RH` | % or decimal (0-1) | Mandatory *only if* VPD is not provided. |
 | **Radiation** | `PAR` | μmol m⁻² s⁻¹ | Solar radiation used to dynamically determine day/night periods based on a user-defined threshold. *Column name can be configured in the engine*. |
 
-*Note: You do not need to alter your raw data files. You can effortlessly rename your columns using `pandas.DataFrame.rename()` immediately after loading your dataset in Python.*
+*Note: You do not need to alter your raw data files. You can rename your columns using `pandas.DataFrame.rename()` immediately after loading your dataset in Python.*
 
 ## 4. Interactive Tutorial
 
@@ -75,7 +75,7 @@ For a deep dive into the methodology, including how to visualize the reconstruct
 ## Bonus: Standalone Desktop App (GUI)
 
 Not a programmer? No problem.
-We provide a user-friendly, standalone desktop executable (.exe) for Windows users. It encapsulates the identical rigorous Python engine behind a modern graphical interface—complete with progress tracking, diagnostic warnings, and one-click CSV exporting.
+We provide a standalone desktop executable (.exe) for Windows users. It includes the identical pipeline behind a graphical interface—complete with progress tracking, diagnostic warnings, and one-click CSV exporting.
 
 * **Download:** Go to the [GitHub Releases](https://github.com/Mianzhi-Wang/DenFlux/releases) tab to download the latest `DenFlux_GUI.zip`.
 * **Usage:** Simply unzip and run the executable. No Python installation or coding required.
@@ -91,7 +91,7 @@ The DenFlux pipeline processes data through three key phases to eliminate subjec
    For statistically complex nights where linear assumptions are unmet, DenFlux deploys a **Random Forest Regressor** to estimate E and R based on learned environmental features.
 
 3. **True Baseline Reconstruction:**
-   By evaluating the night-specific sap flow difference (c'), DenFlux analytically derives the true unknown baseline mathematically linked to Granier's empirical coefficients ($\alpha$ and $\beta$). These calculated anchor points are then interpolated to generate a continuous baseline time series for the final sap flux (J) computation.
+   By evaluating the night-specific sap flow difference (c'), DenFlux analytically derives the corrected baseline mathematically linked to Granier's empirical coefficients ($\alpha$ and $\beta$). These calculated anchor points are then interpolated to generate a continuous baseline time series for the final sap flux (J) computation.
 
 ## 6. Citation
 
