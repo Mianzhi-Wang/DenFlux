@@ -1,13 +1,13 @@
 # DenFlux: A Process-Based Computational Framework for TDP Baseline Correction
 
 [![PyPI Version](https://img.shields.io/pypi/v/denflux.svg)](https://pypi.org/project/denflux/)
-[![GitHub Release](https://img.shields.io/github/v/release/Mianzhi-Wang/DenFlux)](https://github.com/Mianzhi-Wang/DenFlux/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/Mianzhi-Wang/DenFlux?include_prereleases)](https://github.com/Mianzhi-Wang/DenFlux/releases)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **DenFlux** is an open-source Python framework designed to dynamically reconstruct the true zero-flow baseline for Granier thermal dissipation probes (TDP). 
 
-Conventional zero-flow assumption methods often do not account for nocturnal stem rehydration, leading to systematic baseline shifts and the underestimation of sap flux density. By integrating ecophysiological theory with Random Forest (RF) machine learning, DenFlux corrects these shifts to ensure higher accuracy sap flow estimations.
+Conventional zero-flow assumption methods often do not account for nocturnal stem rehydration, potentially leading to systematic baseline shifts and the underestimation of sap flux density. By integrating ecophysiological theory with Random Forest (RF) machine learning, DenFlux corrects these shifts to ensure higher accuracy sap flow estimations.
 
 ---
 
