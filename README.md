@@ -9,6 +9,9 @@
 
 Conventional zero-flow assumption methods often do not account for nocturnal stem rehydration, potentially leading to systematic baseline shifts and the underestimation of sap flux density. By integrating ecophysiological theory with Random Forest (RF) machine learning, DenFlux corrects these shifts to ensure higher accuracy sap flow estimations.
 
+> **Are you an R user?** 
+> We have an R package! Check out [**denfluxR**](https://github.com/Mianzhi-Wang/denfluxR) to run the DenFlux engine within your R workflow.
+
 ---
 
 ## 1. Installation
