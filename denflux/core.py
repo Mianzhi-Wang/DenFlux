@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-DenFlux Core Engine: A process-based approach to correct TDP baseline shifts.
+DenFlux Core Engine (v0.1.1): A process-based approach to correct TDP baseline shifts.
 
 This engine integrates ecophysiological theory with Random Forest 
 machine learning to partition nocturnal sap flux, estimate physiological 
@@ -85,7 +85,7 @@ def process(df,
 
     [Signal Processing]
     apply_rolling : bool, default=True
-        Whether to apply a rolling average to smooth dendrometer and sap flux data.
+        Whether to apply a rolling average to smooth dendrometer data.
     rolling_window : int or float, default=30 (Unit: min)
         The window size for the rolling average in minutes.
 
@@ -145,20 +145,20 @@ def process(df,
     def get_vpd(df, tair_col='Tair', rh_col='RH', vpd_col='VPD'):
         df = df.copy()
 
-        # --- RH standardize ---
-        if rh_col not in df.columns:
-            raise KeyError(f"Missing column: {rh_col}")
-        
-        if df[rh_col].max() > 5:  #If the unit is kPa, it is impossible to have values greater than 5 kPa, so 5 is selected as the threshold.
-            df[rh_col] = df[rh_col] / 100.0  # convert to decimal
+        # --- RH standardize (if present) ---
+        if rh_col in df.columns:
+            if df[rh_col].max() > 5:  # RH in percentage (0-100) rather than decimal (0-1)
+                df[rh_col] = df[rh_col] / 100.0  # convert to decimal
 
-        # --- VPD standardize ---
+        # --- VPD standardize or calculate ---
         if vpd_col in df.columns:
-            if df[vpd_col].max() > 10:
+            if df[vpd_col].max() > 10:  # VPD in Pa rather than kPa
                 df[vpd_col] = df[vpd_col] / 1000.0  # convert to kPa
         else:
             if tair_col not in df.columns:
                 raise KeyError(f"Missing column: {tair_col}")
+            if rh_col not in df.columns:
+                raise KeyError(f"Missing column: {rh_col}")
             
             T = df[tair_col]
             RH = df[rh_col]
@@ -207,7 +207,7 @@ def process(df,
     for col in dden_cols:
         dden = df[[col, Radiation]].copy()
         dden = dden[dden[Radiation] < night_threshold]
-        dden = dden[dden[col] < night_threshold]  
+        dden = dden.dropna(subset=[col])
         
         neg_ratio = (dden[col] < 0).mean()
         tree_id = col.replace('dden', '')
@@ -218,14 +218,14 @@ def process(df,
             print(f"  [-] Tree {tree_id:<4}       : {neg_ratio:>5.1%} negative values")
 
 
-    # 5. rolling average to dden and SFD (optional)
+    # 5. rolling average to dden (optional)
 
-    # 5.1 get dden and SFD cols names
-    dden_sfd_cols = [col for col in df.columns if col.startswith("dden") or col.startswith("SFD")]
+    # 5.1 get dden col names
+    dden_roll_cols = [col for col in df.columns if col.startswith("dden")]
 
     # 5.2 apply rolling average (centered)
     if apply_rolling and rolling_window > 1:
-        df[dden_sfd_cols] = df[dden_sfd_cols].rolling(window=rolling_window, center=True, min_periods=1).mean()
+        df[dden_roll_cols] = df[dden_roll_cols].rolling(window=rolling_window, center=True, min_periods=1).mean()
         
 
     # 6. calculate NOY (night of year)
@@ -809,4 +809,4 @@ def process(df,
     print("\n" + "="*50)
     print("[SUCCESS] Processing Complete! Data is ready for export.")
     print("="*50 + "\n")
-    return df    
+    return df

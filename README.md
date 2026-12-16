@@ -5,11 +5,11 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**DenFlux** is an open-source Python framework designed to dynamically reconstruct the zero-flow baseline for Granier thermal dissipation probes (TDP). 
+**DenFlux** is an open-source Python framework designed to dynamically reconstruct the corrected zero-flow baseline for Granier thermal dissipation probes (TDP).
 
 Conventional zero-flow assumption methods often do not account for nocturnal stem rehydration, potentially leading to systematic baseline shifts and the underestimation of sap flux density. By integrating ecophysiological theory with Random Forest (RF) machine learning, DenFlux corrects these shifts to ensure higher accuracy sap flow estimations.
 
-> **Are you an R user?** 
+> **Are you an R user?**
 > We have an R package! Check out [**denfluxR**](https://github.com/Mianzhi-Wang/denfluxR) to run the DenFlux engine within your R workflow.
 
 ---
@@ -61,7 +61,7 @@ To ensure the physical formulas and machine learning models correctly pair the s
 | :--- | :--- | :--- | :--- |
 | **Timestamp** | `Time` | `YYYY/MM/DD hh:mm:ss` | The column containing timestamps. *Date format strings can be auto-detected or explicitly configured in the engine*. |
 | **TDP Sensor Data** | `dT1`, `dT2`, `dT3`... | °C | The temperature ($\Delta T$) or voltage ($\Delta V$) difference from TDP sensors. **A numerical suffix is strictly required** to pair it with the corresponding dendrometer. *Specific units are flexible because they cancel out mathematically.* |
-| **Dendrometer Data** | `den1`, `den2`, `den3`... | μm | Cleaned stem radial displacement readings. **The numerical suffix must strictly match** its corresponding TDP sensor (e.g., `den1` pairs with `dT1`). *Specific units are flexible because they cancel out mathematically.*|
+| **Dendrometer Data** | `den1`, `den2`, `den3`... | μm | Cleaned stem radial displacement readings. **The numerical suffix must strictly match** its corresponding TDP sensor (e.g., `den1` pairs with `dT1`). *Specific units are flexible because they cancel out mathematically.* |
 | **VPD** | `VPD` | kPa | Vapor pressure deficit. If not provided, the engine will automatically calculate it using `Tair` and `RH`. |
 | **Air Temperature** | `Tair` | °C | Mandatory *only if* VPD is not provided. |
 | **Relative Humidity** | `RH` | % or decimal (0-1) | Mandatory *only if* VPD is not provided. |
@@ -93,7 +93,7 @@ The DenFlux pipeline processes data through three key phases to eliminate subjec
 2. **Machine Learning Imputation:**
    For statistically complex nights where linear assumptions are unmet, DenFlux deploys a **Random Forest Regressor** to estimate E and R based on learned environmental features.
 
-3. **True Baseline Reconstruction:**
+3. **Corrected Baseline Reconstruction:**
    By evaluating the night-specific sap flow difference (c'), DenFlux analytically derives the corrected baseline mathematically linked to Granier's empirical coefficients ($\alpha$ and $\beta$). These calculated anchor points are then interpolated to generate a continuous baseline time series for the final sap flux (J) computation.
 
 ## 6. Citation
